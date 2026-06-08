@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Speaking Game 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-50: #fdf2f8;
+    --pink-100: #fce7f3;
+    --pink-200: #fbcfe8;
+    --pink-300: #f9a8d4;
+    --pink-400: #f472b6;
+    --pink-500: #ec4899;
+    --pink-600: #db2777;
+    --pink-700: #be185d;
+    --pink-800: #9d174d;
+    --rose-400: #fb7185;
+    --rose-500: #f43f5e;
+    --purple-200: #e9d5ff;
+    --purple-400: #c084fc;
+    --purple-600: #9333ea;
+    --white: #fff;
+    --gray-100: #f9fafb;
+    --gray-200: #f3f4f6;
+    --gray-600: #4b5563;
+    --gray-800: #1f2937;
+    --shadow: 0 4px 24px rgba(236,72,153,0.10);
+    --shadow-lg: 0 8px 40px rgba(236,72,153,0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-pill: 999px;
+    --font-head: 'Nunito', sans-serif;
+    --font-body: 'Quicksand', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #fdf2f8 0%, #fff0f6 40%, #f9f0ff 100%);
+    min-height: 100vh;
+    color: var(--gray-800);
+    padding: 1rem 0.75rem 3rem;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -80px; left: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(244,114,182,0.18) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -60px; right: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(192,132,252,0.15) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .app-header {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+  }
+  .app-header .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--pink-400), var(--purple-400));
+    color: #fff;
+    border-radius: var(--radius-pill);
+    padding: 4px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    font-family: var(--font-head);
+  }
+  .app-header h1 {
+    font-family: var(--font-head);
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--pink-600) 0%, var(--purple-600) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+  }
+  .app-header p {
+    color: var(--pink-700);
+    font-size: 14px;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* CARD */
+  .card {
+    background: rgba(255,255,255,0.88);
+    border: 1.5px solid var(--pink-200);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    animation: fadeUp 0.35s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--pink-600);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  /* LEVEL BUTTONS */
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .level-btn {
+    padding: 14px 6px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--pink-200);
+    background: var(--pink-50);
+    color: var(--pink-800);
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s ease;
+    line-height: 1.3;
+  }
+  .level-btn .lv-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+  .level-btn .lv-sub { font-size: 11px; font-weight: 500; opacity: 0.7; margin-top: 3px; }
+  .level-btn:hover { background: var(--pink-100); border-color: var(--pink-400); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(236,72,153,0.15); }
+  .level-btn.active { background: linear-gradient(135deg, var(--pink-500), var(--purple-600)); color: #fff; border-color: transparent; box-shadow: 0 4px 16px rgba(219,39,119,0.35); }
+  .level-btn.active .lv-sub { opacity: 0.85; }
+
+  /* TOPIC BUTTONS */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .topic-btn {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--pink-200);
+    background: #fff;
+    color: var(--pink-700);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.16s ease;
+  }
+  .topic-btn:hover { background: var(--pink-50); border-color: var(--pink-300); transform: translateX(2px); }
+  .topic-btn.active { background: linear-gradient(90deg, var(--pink-100), var(--purple-200)); border-color: var(--pink-400); color: var(--pink-800); font-weight: 700; }
+  .topic-btn .t-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* START BUTTON */
+  .start-area { text-align: center; margin: 1.25rem 0 0.5rem; }
+  .btn-main {
+    background: linear-gradient(135deg, var(--pink-500), var(--purple-600));
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 14px 44px;
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(219,39,119,0.35);
+    transition: all 0.2s ease;
+    letter-spacing: 0.3px;
+  }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(219,39,119,0.45); }
+  .btn-main:active { transform: scale(0.97); }
+  .btn-main:disabled { opacity: 0.38; cursor: not-allowed; transform: none; box-shadow: none; }
+  .start-hint { font-size: 12px; color: var(--pink-600); margin-top: 8px; font-weight: 500; }
+
+  /* SESSION PAGE */
+  .session-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .pill {
+    background: var(--pink-100);
+    color: var(--pink-700);
+    border-radius: var(--radius-pill);
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--pink-200);
+    font-family: var(--font-head);
+  }
+  .pill.highlight {
+    background: linear-gradient(90deg, var(--pink-500), var(--purple-600));
+    color: #fff;
+    border-color: transparent;
+  }
+
+  /* TIMER */
+  .timer-block { text-align: center; padding: 0.5rem 0 0.75rem; }
+  .timer-num {
+    font-family: var(--font-head);
+    font-size: clamp(52px, 14vw, 72px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--pink-500), var(--purple-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 4px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s;
+  }
+  .timer-num.warn {
+    background: linear-gradient(135deg, #ef4444, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 0.8s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+  .progress-track {
+    height: 8px;
+    background: var(--pink-100);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    margin: 10px 0 14px;
+  }
+  .progress-fill {
+    height: 8px;
+    background: linear-gradient(90deg, var(--pink-400), var(--purple-400));
+    border-radius: var(--radius-pill);
+    transition: width 0.6s linear;
+  }
+
+  .timer-ctrl {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .ctrl-btn {
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--pink-300);
+    background: #fff;
+    color: var(--pink-700);
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.16s;
+  }
+  .ctrl-btn:hover { background: var(--pink-50); border-color: var(--pink-400); }
+  .ctrl-btn.go {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(34,197,94,0.3);
+  }
+  .ctrl-btn.go:hover { box-shadow: 0 6px 20px rgba(34,197,94,0.4); transform: translateY(-1px); }
+  .ctrl-btn.pause-state {
+    background: linear-gradient(135deg, var(--pink-500), var(--purple-600));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(219,39,119,0.3);
+  }
+
+  /* QUESTION BOX */
+  .q-box {
+    background: linear-gradient(135deg, var(--pink-50), #f5f0ff);
+    border: 1.5px solid var(--pink-200);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem 1.2rem;
+    margin: 14px 0 8px;
+  }
+  .q-text {
+    font-family: var(--font-head);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--pink-800);
+    line-height: 1.55;
+  }
+  .q-hint {
+    font-size: 12px;
+    color: var(--purple-600);
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  .img-box {
+    background: #fff;
+    border: 2px dashed var(--pink-300);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    text-align: center;
+    margin: 8px 0;
+  }
+  .img-emoji { font-size: 52px; display: block; margin-bottom: 6px; }
+  .img-caption { font-size: 13px; color: var(--pink-700); font-weight: 600; font-style: italic; }
+
+  /* NAV BUTTONS */
+  .nav-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--pink-300);
+    background: #fff;
+    color: var(--pink-700);
+    font-family: var(--font-head);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.16s;
+  }
+  .nav-btn:hover { background: var(--pink-50); border-color: var(--pink-400); }
+  .nav-btn.primary {
+    background: linear-gradient(135deg, var(--pink-500), var(--purple-600));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(219,39,119,0.3);
+  }
+  .nav-btn.primary:hover { box-shadow: 0 6px 22px rgba(219,39,119,0.42); transform: translateY(-1px); }
+
+  /* SCORING */
+  .scoring-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 480px) { .scoring-grid { grid-template-columns: 1fr; } }
+
+  .score-section {
+    background: rgba(255,255,255,0.88);
+    border: 1.5px solid var(--pink-200);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.1rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+    animation: fadeUp 0.35s ease both;
+  }
+
+  table.score-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.score-tbl th {
+    background: linear-gradient(90deg, var(--pink-100), #f5f0ff);
+    color: var(--pink-700);
+    padding: 8px 10px;
+    text-align: left;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 12px;
+    border-bottom: 1.5px solid var(--pink-200);
+  }
+  table.score-tbl td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--pink-100);
+    vertical-align: middle;
+    color: var(--gray-800);
+    font-weight: 600;
+  }
+  table.score-tbl tr:last-child td { border-bottom: none; }
+  table.score-tbl tr:nth-child(even) td { background: rgba(253,242,248,0.5); }
+
+  .score-sel {
+    width: 100%;
+    border: 1.5px solid var(--pink-200);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 12px;
+    background: #fff;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--pink-700);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .score-sel:focus { border-color: var(--pink-400); }
+
+  .notes-ta {
+    width: 100%;
+    border: 1.5px solid var(--pink-200);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 58px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--gray-800);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .notes-ta:focus { border-color: var(--pink-400); }
+  .notes-ta::placeholder { color: var(--pink-300); font-style: italic; }
+
+  /* SUMMARY */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .sum-card {
+    background: linear-gradient(135deg, var(--pink-50), #f5f0ff);
+    border: 1.5px solid var(--pink-200);
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .sum-card.hero {
+    background: linear-gradient(135deg, var(--pink-500), var(--purple-600));
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(219,39,119,0.3);
+  }
+  .sum-label { font-size: 10px; color: var(--pink-600); font-weight: 700; font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.5px; }
+  .sum-val { font-size: 22px; font-weight: 800; color: var(--pink-700); font-family: var(--font-head); margin-top: 2px; }
+  .sum-card.hero .sum-label { color: rgba(255,255,255,0.8); }
+  .sum-card.hero .sum-val { color: #fff; font-size: 26px; }
+
+  /* DONE */
+  .done-wrap { text-align: center; padding: 1rem 0 0.5rem; }
+  .done-icon { font-size: 56px; margin-bottom: 8px; display: block; animation: bounce 1s ease infinite alternate; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+  .done-title { font-family: var(--font-head); font-size: 22px; font-weight: 800; color: var(--pink-700); }
+  .done-sub { font-size: 13px; color: var(--gray-600); margin-top: 4px; }
+
+  /* PAGE system */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ICONS (inline svg approach for portability) */
+  .ico { display: inline-block; width: 16px; height: 16px; vertical-align: middle; flex-shrink: 0; }
+
+  /* SVG icons */
+  svg.ico path { fill: currentColor; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--pink-50); }
+  ::-webkit-scrollbar-thumb { background: var(--pink-300); border-radius: 99px; }
+
+  /* Print */
+  @media print {
+    body { background: #fff; }
+    .nav-row, .timer-ctrl, .start-area { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===================== PAGE: SETUP ===================== -->
+  <div class="page active" id="page-setup">
+    <div class="app-header">
+      <div class="badge">🌸 English Speaking Game</div>
+      <h1>Let's Speak English!</h1>
+      <p>Choose your level & topic, then start speaking!</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🎀 Choose Your Level</div>
+      <div class="level-grid">
+        <button class="level-btn" onclick="selectLevel('beginner', this)">
+          <span class="lv-icon">🌱</span>
+          Beginner
+          <span class="lv-sub">Simple Q&amp;A</span>
+        </button>
+        <button class="level-btn" onclick="selectLevel('intermediate', this)">
+          <span class="lv-icon">🌸</span>
+          Intermediate
+          <span class="lv-sub">More details</span>
+        </button>
+        <button class="level-btn" onclick="selectLevel('upper', this)">
+          <span class="lv-icon">🦋</span>
+          Upper Inter.
+          <span class="lv-sub">Deep thinking</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">🎵 Choose a Topic</div>
+      <div class="topic-grid">
+        <button class="topic-btn" onclick="selectTopic('Musik',this)"><span class="t-icon">🎵</span> Musik</button>
+        <button class="topic-btn" onclick="selectTopic('Film',this)"><span class="t-icon">🎬</span> Film</button>
+        <button class="topic-btn" onclick="selectTopic('Hobi',this)"><span class="t-icon">🎨</span> Hobi</button>
+        <button class="topic-btn" onclick="selectTopic('Makanan Favorite',this)"><span class="t-icon">🍜</span> Makanan Favorite</button>
+        <button class="topic-btn" onclick="selectTopic('Minuman Favorite',this)"><span class="t-icon">🧋</span> Minuman Favorite</button>
+        <button class="topic-btn" onclick="selectTopic('Mimpi',this)"><span class="t-icon">💭</span> Mimpi</button>
+        <button class="topic-btn" onclick="selectTopic('Masa Depan',this)"><span class="t-icon">🚀</span> Masa Depan</button>
+        <button class="topic-btn" onclick="selectTopic('Random Question',this)"><span class="t-icon">🎲</span> Random Question</button>
+        <button class="topic-btn" onclick="selectTopic('Riddle',this)"><span class="t-icon">🧩</span> Riddle</button>
+        <button class="topic-btn" onclick="selectTopic('Gambar',this)"><span class="t-icon">🖼️</span> Deskripsi Gambar</button>
+      </div>
+    </div>
+
+    <div class="start-area">
+      <button class="btn-main" id="start-btn" disabled onclick="startGame()">▶ Start Game!</button>
+      <p class="start-hint">Pilih level &amp; topik terlebih dahulu</p>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE: SESSION ===================== -->
+  <div class="page" id="page-session">
+    <div class="app-header" style="padding-bottom:0.5rem">
+      <div class="badge" id="session-badge">Sesi 1 — 2 Menit</div>
+      <h1 id="session-heading" style="font-size:clamp(20px,5vw,28px)">Warm Up!</h1>
+    </div>
+
+    <div class="card">
+      <div class="session-meta">
+        <span class="pill" id="level-pill">Beginner</span>
+        <span class="pill" id="topic-pill">Musik</span>
+        <span class="pill highlight" id="snum-pill">Sesi 1 / 2</span>
+      </div>
+
+      <div class="timer-block">
+        <div class="timer-num" id="timer-num">02:00</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:100%"></div>
+        </div>
+        <div class="timer-ctrl">
+          <button class="ctrl-btn go" id="sp-btn" onclick="toggleTimer()">▶ Start</button>
+          <button class="ctrl-btn" onclick="resetTimer()">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">📝 Pertanyaan Sesi Ini</div>
+      <div class="q-box">
+        <div class="q-text" id="q-text"></div>
+        <div class="q-hint" id="q-hint"></div>
+      </div>
+      <div class="img-box" id="img-box" style="display:none">
+        <span class="img-emoji" id="img-emoji">🏞️</span>
+        <div class="img-caption" id="img-caption">Deskripsikan gambar ini dalam Bahasa Inggris!</div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" onclick="goBack()">← Back</button>
+      <button class="nav-btn primary" id="next-btn" onclick="nextSession()">Lanjut Sesi 2 →</button>
+    </div>
+  </div>
+
+  <!-- ===================== PAGE: SCORING ===================== -->
+  <div class="page" id="page-scoring">
+    <div class="app-header" style="padding-bottom:0.5rem">
+      <div class="badge">✅ Penilaian Guru</div>
+      <h1 style="font-size:clamp(20px,5vw,28px)">Tabel Penilaian Siswa</h1>
+      <p id="scoring-sub" style="font-size:13px;color:#be185d;font-weight:600;margin-top:4px"></p>
+    </div>
+
+    <div class="scoring-grid">
+      <div class="score-section">
+        <div class="section-title">🌸 Sesi 1</div>
+        <table class="score-tbl">
+          <thead><tr><th>Aspek</th><th>Nilai</th></tr></thead>
+          <tbody id="stbl-1"></tbody>
+        </table>
+      </div>
+      <div class="score-section">
+        <div class="section-title">🦋 Sesi 2</div>
+        <table class="score-tbl">
+          <thead><tr><th>Aspek</th><th>Nilai</th></tr></thead>
+          <tbody id="stbl-2"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="score-section" style="margin-top:10px">
+      <div class="section-title">⭐ Rangkuman Nilai</div>
+      <div class="summary-grid" id="summary-grid"></div>
+    </div>
+
+    <div class="done-wrap">
+      <span class="done-icon">🎉</span>
+      <div class="done-title">Selesai! Kerja bagus!</div>
+      <div class="done-sub">Nilai sudah tersimpan di halaman ini. Bisa di-screenshot atau print!</div>
+    </div>
+
+    <div class="nav-row" style="margin-bottom:2rem">
+      <button class="nav-btn primary" onclick="resetAll()">🔄 Main Lagi!</button>
+      <button class="nav-btn" onclick="window.print()">🖨️ Print</button>
+    </div>
+  </div>
+
+</div><!-- end wrap -->
+
+<script>
+const Q = {
+  Musik: {
+    beginner: {
+      s1: { q: "What is your favorite song? Who sings it?", hint: "💡 Answer in 2–3 sentences." },
+      s2: { q: "Tell me more about why you love that song. Does it remind you of a special memory or feeling? Describe it in detail!", hint: "💡 Speak for 5 minutes — share as many details as you can." }
+    },
+    intermediate: {
+      s1: { q: "What kind of music do you usually listen to, and how does it affect your mood?", hint: "💡 Give examples and explain your feelings." },
+      s2: { q: "If you could be a famous musician, what genre would you play and why? Describe your imaginary music career!", hint: "💡 Talk about your style, stage name, songs, and fans." }
+    },
+    upper: {
+      s1: { q: "Do you think music has the power to change society? Why or why not?", hint: "💡 Give evidence or real examples to support your argument." },
+      s2: { q: "Compare traditional Indonesian music with modern pop music. Which has more cultural value and which will survive longer? Defend your opinion!", hint: "💡 Use specific examples, comparisons, and critical thinking." }
+    }
+  },
+  Film: {
+    beginner: {
+      s1: { q: "What is your favorite movie? What is it about?", hint: "💡 Mention the title, genre, and main character." },
+      s2: { q: "Retell the story of your favorite movie from beginning to end. Who are the characters? What happens? How does it end?", hint: "💡 Use past tense — take your time and include details!" }
+    },
+    intermediate: {
+      s1: { q: "Do you prefer watching movies at the cinema or at home? Give reasons.", hint: "💡 Compare both options with clear reasons." },
+      s2: { q: "Imagine you are a movie director. Describe the film you would make — the story, characters, setting, and message you want to deliver.", hint: "💡 Be creative and specific. What makes your film unique?" }
+    },
+    upper: {
+      s1: { q: "How do movies influence the way young people think and behave?", hint: "💡 Use specific examples from popular films." },
+      s2: { q: "Some people say Indonesian films are getting better every year. Do you agree? Compare past and present Indonesian cinema and predict its future.", hint: "💡 Analyze trends, give titles, and argue your position." }
+    }
+  },
+  Hobi: {
+    beginner: {
+      s1: { q: "What is your hobby? How often do you do it?", hint: "💡 Answer simply and clearly in a few sentences." },
+      s2: { q: "Explain your hobby step by step. What do you need? How do you do it? Why do you love it?", hint: "💡 Pretend you are teaching someone your hobby!" }
+    },
+    intermediate: {
+      s1: { q: "How did you start your hobby, and has it changed over time?", hint: "💡 Tell a short personal story about your journey." },
+      s2: { q: "Could your hobby become a career? Explain how you would turn your passion into a job and what challenges you might face.", hint: "💡 Be realistic and creative at the same time." }
+    },
+    upper: {
+      s1: { q: "Do hobbies reveal a person's personality? Explain using your own hobby as an example.", hint: "💡 Think deeply — what does your hobby say about you?" },
+      s2: { q: "In the digital age, many traditional hobbies are disappearing. Discuss the impact and what can be done to preserve them.", hint: "💡 Give examples of hobbies at risk and propose real solutions." }
+    }
+  },
+  "Makanan Favorite": {
+    beginner: {
+      s1: { q: "What is your favorite food? Describe how it looks and tastes.", hint: "💡 Use adjectives: spicy, sweet, soft, crunchy, savory..." },
+      s2: { q: "Tell me everything about your favorite food — where you eat it, who cooks it, when you have it, and your best memory eating it!", hint: "💡 Talk for 5 minutes. Include as many details as possible!" }
+    },
+    intermediate: {
+      s1: { q: "Compare Indonesian food with food from another country. Which do you prefer and why?", hint: "💡 Mention specific dishes and reasons." },
+      s2: { q: "Design your dream restaurant. What food would you serve? Who is your target customer? Describe the atmosphere, menu, and name.", hint: "💡 Be creative — this is your dream place!" }
+    },
+    upper: {
+      s1: { q: "How does food reflect the culture and identity of a country?", hint: "💡 Use specific examples from Indonesian culture." },
+      s2: { q: "Fast food culture is spreading among Indonesian youth. Discuss the positive and negative impacts on health, culture, and the local food industry.", hint: "💡 Argue both sides, then give your conclusion." }
+    }
+  },
+  "Minuman Favorite": {
+    beginner: {
+      s1: { q: "What is your favorite drink? Do you prefer hot or cold drinks?", hint: "💡 Describe the taste, color, and smell." },
+      s2: { q: "Tell me the story of your favorite drink — where did you first try it, who introduced you to it, and when do you like to drink it most?", hint: "💡 Speak freely and naturally for 5 minutes!" }
+    },
+    intermediate: {
+      s1: { q: "Compare traditional Indonesian drinks (es cendol, wedang jahe) with modern drinks (boba, cold brew). Which do you prefer?", hint: "💡 Compare taste, health benefits, price, and trend." },
+      s2: { q: "Create your own signature drink. Describe the ingredients, taste, name, target customers, and how you would market it.", hint: "💡 Imagine you are an entrepreneur — make it sound delicious!" }
+    },
+    upper: {
+      s1: { q: "Do you think sugar in drinks is a serious health problem in Indonesia? Explain your view.", hint: "💡 Use data or real examples if possible." },
+      s2: { q: "The bubble tea industry has exploded in Indonesia. Analyze why this trend grew so fast, its impact on local drink businesses, and whether it will last.", hint: "💡 Think economically, culturally, and socially." }
+    }
+  },
+  Mimpi: {
+    beginner: {
+      s1: { q: "What is your dream? What do you want to be when you grow up?", hint: "💡 Answer in a few clear sentences." },
+      s2: { q: "Describe your dream life in detail — where you live, what your job is, who is with you, and what a normal day looks like!", hint: "💡 Close your eyes and imagine — then describe it!" }
+    },
+    intermediate: {
+      s1: { q: "Have you ever had a really strange or vivid dream while sleeping? Tell the story!", hint: "💡 Use past tense and describe all the details." },
+      s2: { q: "What is the biggest dream you have for your future? What steps are you taking to make it happen? What obstacles might you face?", hint: "💡 Be honest and thoughtful in your answer." }
+    },
+    upper: {
+      s1: { q: "Why do people dream? Do you think dreams have meaning? Discuss.", hint: "💡 You can use psychology, religion, or personal experience." },
+      s2: { q: "Many young Indonesians dream of going abroad for work or study. Discuss the reasons, benefits, and potential loss for Indonesia.", hint: "💡 Brain drain debate — argue multiple perspectives." }
+    }
+  },
+  "Masa Depan": {
+    beginner: {
+      s1: { q: "What job do you want to have in the future? Why?", hint: "💡 Name the job and give 2–3 clear reasons." },
+      s2: { q: "Describe what your life will look like in 10 years. Where will you be? What will you do every day? Who will be in your life?", hint: "💡 Use 'will' and 'going to' — paint a clear picture!" }
+    },
+    intermediate: {
+      s1: { q: "What skills do you think are most important to succeed in the future? Why?", hint: "💡 Think about technology, communication, creativity..." },
+      s2: { q: "How do you think Indonesia will change in the next 20 years? Talk about technology, environment, education, and culture.", hint: "💡 Be specific and use your imagination wisely." }
+    },
+    upper: {
+      s1: { q: "Will artificial intelligence replace most human jobs? Discuss the impact on society.", hint: "💡 Argue with evidence and examples from different industries." },
+      s2: { q: "What responsibility do young Indonesians have in building a better future for their country? What challenges must they overcome?", hint: "💡 Speak with passion and critical thinking." }
+    }
+  },
+  "Random Question": {
+    beginner: {
+      s1: { q: "If you could have any superpower, what would it be and why?", hint: "💡 Describe the power and how you would use it." },
+      s2: { q: "If you could travel anywhere in the world for free, where would you go and what would you do there? Describe your whole trip!", hint: "💡 Talk about destination, activities, food, and who you'd bring." }
+    },
+    intermediate: {
+      s1: { q: "Would you rather be very smart or very talented? Explain your answer.", hint: "💡 Give reasons and interesting examples." },
+      s2: { q: "You are given one million dollars but you can only spend it in one week. How would you spend it? Justify every choice you make.", hint: "💡 Be creative but thoughtful — what truly matters to you?" }
+    },
+    upper: {
+      s1: { q: "If you could change one thing about the world, what would it be and why?", hint: "💡 Think big — global issues, social problems, or human nature." },
+      s2: { q: "You are the president of Indonesia for one day. What three laws would you create or change, and how would they improve the country?", hint: "💡 Be specific, realistic, and persuasive!" }
+    }
+  },
+  Riddle: {
+    beginner: {
+      s1: { q: "🧩 Riddle: I have hands but I cannot clap. What am I?", hint: "💡 Answer and explain your thinking in English! (Answer: a clock)" },
+      s2: { q: "🧩 Now it's your turn! Make up your own riddle in English and say it out loud. Then give the answer and explain how you thought of it.", hint: "💡 Take your time — be creative and make it tricky but fair!" }
+    },
+    intermediate: {
+      s1: { q: "🧩 Riddle: The more you take, the more you leave behind. What am I?", hint: "💡 Think carefully, then answer and explain. (Answer: footsteps)" },
+      s2: { q: "🧩 Create 2 original riddles in English. Say each riddle, allow time for the answer, then explain the wordplay or logic behind it.", hint: "💡 Try to use interesting and creative English vocabulary!" }
+    },
+    upper: {
+      s1: { q: "🧩 Riddle: I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?", hint: "💡 Answer and explain the metaphor used. (Answer: an echo)" },
+      s2: { q: "🧩 Create a complex riddle using a metaphor from Indonesian culture or nature. Say it in English, explain the cultural reference, and give the answer.", hint: "💡 Challenge your creativity and cultural knowledge!" }
+    }
+  },
+  Gambar: {
+    beginner: {
+      s1: { q: "Look at this image carefully and describe what you see!", hint: "💡 Mention: what, who, where, colors, and objects.", image:true, emoji:"🌅", caption:"A beautiful sunrise over the mountains" },
+      s2: { q: "Look at this image and tell a short story about it. What is happening? What happened before? What will happen next?", hint: "💡 Use your imagination and speak for 5 minutes!", image:true, emoji:"🏖️", caption:"A family having a picnic at the beach" }
+    },
+    intermediate: {
+      s1: { q: "Describe this image in detail. What do you see, feel, and think when you look at it?", hint: "💡 Use descriptive and emotional language.", image:true, emoji:"🌆", caption:"A busy city street at night with lights and people" },
+      s2: { q: "Tell a complete story inspired by this image. Include characters, a problem, and a resolution. Speak for 5 minutes!", hint: "💡 Be creative — you are the storyteller!", image:true, emoji:"🌿", caption:"A mysterious old house surrounded by dense jungle" }
+    },
+    upper: {
+      s1: { q: "Analyze this image. What social, cultural, or environmental message does it convey?", hint: "💡 Think critically — what does the image say about society?", image:true, emoji:"🏭", caption:"A factory near a river with visible pollution" },
+      s2: { q: "Use this image as the starting point for a persuasive argument. What issue does it represent? What should be done about it? Speak for 5 minutes!", hint: "💡 Use evidence, emotion, and logic to persuade!", image:true, emoji:"🌍", caption:"A cracked, dry earth representing drought and climate change" }
+    }
+  }
+};
+
+const ASPECTS = ["Fluency", "Grammar", "Vocabulary", "Pronunciation", "Expression"];
+let st = { level: null, topic: null, session: 1, sec: 0, max: 0, iv: null, running: false };
+
+function sel(id) { return document.getElementById(id); }
+
+function selectLevel(lv, el) {
+  st.level = lv;
+  document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  checkReady();
+}
+
+function selectTopic(tp, el) {
+  st.topic = tp;
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  checkReady();
+}
+
+function checkReady() {
+  sel('start-btn').disabled = !(st.level && st.topic);
+}
+
+function startGame() {
+  st.session = 1;
+  loadSession(1);
+}
+
+function loadSession(n) {
+  st.session = n;
+  clearInterval(st.iv);
+  st.running = false;
+  const secs = n === 1 ? 120 : 300;
+  st.sec = secs; st.max = secs;
+
+  sel('session-badge').textContent = n === 1 ? 'Sesi 1 — 2 Menit' : 'Sesi 2 — 5 Menit';
+  sel('session-heading').textContent = n === 1 ? 'Warm Up!' : 'Deep Talk!';
+  sel('level-pill').textContent = {beginner:'🌱 Beginner', intermediate:'🌸 Intermediate', upper:'🦋 Upper Inter.'}[st.level];
+  sel('topic-pill').textContent = st.topic;
+  sel('snum-pill').textContent = `Sesi ${n} / 2`;
+
+  const sk = st.level;
+  const qd = Q[st.topic]?.[sk]?.[n===1?'s1':'s2'] || { q:"Tell us about yourself in English!", hint:"💡 Speak freely and confidently." };
+  sel('q-text').textContent = qd.q;
+  sel('q-hint').textContent = qd.hint || '';
+  const ib = sel('img-box');
+  if (qd.image) {
+    ib.style.display = 'block';
+    sel('img-emoji').textContent = qd.emoji || '🖼️';
+    sel('img-caption').textContent = qd.caption || 'Deskripsikan gambar ini!';
+  } else {
+    ib.style.display = 'none';
+  }
+
+  sel('next-btn').textContent = n === 1 ? 'Lanjut Sesi 2 →' : '✔ Lihat Penilaian';
+  updateTimerUI();
+  updateSpBtn();
+  showPage('page-session');
+}
+
+function toggleTimer() {
+  if (st.running) {
+    clearInterval(st.iv);
+    st.running = false;
+  } else {
+    if (st.sec <= 0) return;
+    st.running = true;
+    st.iv = setInterval(() => {
+      st.sec--;
+      updateTimerUI();
+      if (st.sec <= 0) {
+        clearInterval(st.iv);
+        st.running = false;
+        updateSpBtn();
+        sel('timer-num').classList.add('warn');
+      }
+    }, 1000);
+  }
+  updateSpBtn();
+}
+
+function resetTimer() {
+  clearInterval(st.iv);
+  st.running = false;
+  st.sec = st.max;
+  sel('timer-num').classList.remove('warn');
+  updateTimerUI();
+  updateSpBtn();
+}
+
+function updateTimerUI() {
+  const m = Math.floor(st.sec / 60);
+  const s = st.sec % 60;
+  sel('timer-num').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  const pct = st.max > 0 ? Math.round((st.sec / st.max) * 100) : 100;
+  sel('progress-fill').style.width = pct + '%';
+}
+
+function updateSpBtn() {
+  const btn = sel('sp-btn');
+  if (st.running) {
+    btn.textContent = '⏸ Pause';
+    btn.className = 'ctrl-btn pause-state';
+  } else {
+    btn.textContent = '▶ Start';
+    btn.className = 'ctrl-btn go';
+  }
+}
+
+function nextSession() {
+  clearInterval(st.iv); st.running = false;
+  if (st.session === 1) { loadSession(2); }
+  else { showScoring(); }
+}
+
+function goBack() {
+  clearInterval(st.iv); st.running = false;
+  if (st.session === 2) { loadSession(1); }
+  else { showPage('page-setup'); }
+}
+
+function showScoring() {
+  sel('scoring-sub').textContent = `Topik: ${st.topic}  |  Level: ${{beginner:'Beginner',intermediate:'Intermediate',upper:'Upper Intermediate'}[st.level]}`;
+  buildTable('stbl-1', 1);
+  buildTable('stbl-2', 2);
+  renderSummary();
+  showPage('page-scoring');
+}
+
+function buildTable(tbId, sn) {
+  const tb = sel(tbId);
+  tb.innerHTML = '';
+  ASPECTS.forEach(asp => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:700">${asp}</td><td>
+      <select class="score-sel" id="sc-s${sn}-${asp}" onchange="renderSummary()">
+        <option value="">—</option>
+        <option value="5">5 — Excellent</option>
+        <option value="4">4 — Good</option>
+        <option value="3">3 — Fair</option>
+        <option value="2">2 — Needs Work</option>
+        <option value="1">1 — Poor</option>
+      </select></td>`;
+    tb.appendChild(tr);
+  });
+  // Notes row
+  const noteRow = document.createElement('tr');
+  noteRow.innerHTML = `<td style="font-weight:700;vertical-align:top;padding-top:10px">Notes</td>
+    <td><textarea class="notes-ta" id="note-s${sn}" placeholder="Tulis catatan untuk siswa..."></textarea></td>`;
+  tb.appendChild(noteRow);
+}
+
+function renderSummary() {
+  const grid = sel('summary-grid');
+  grid.innerHTML = '';
+  let totalAll = 0, countAll = 0;
+  ASPECTS.forEach(asp => {
+    let total = 0, count = 0;
+    [1,2].forEach(sn => {
+      const el = sel(`sc-s${sn}-${asp}`);
+      if (el && el.value) { total += parseInt(el.value); count++; }
+    });
+    const avg = count ? (total/count).toFixed(1) : '—';
+    if (count) { totalAll += total; countAll += count; }
+    grid.innerHTML += `<div class="sum-card"><div class="sum-label">${asp}</div><div class="sum-val">${avg}</div></div>`;
+  });
+  const overall = countAll ? (totalAll/countAll).toFixed(1) : '—';
+  grid.innerHTML += `<div class="sum-card hero" style="grid-column:span 3"><div class="sum-label">⭐ Overall Score</div><div class="sum-val">${overall} / 5</div></div>`;
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  sel(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetAll() {
+  clearInterval(st.iv);
+  st = { level: null, topic: null, session: 1, sec: 0, max: 0, iv: null, running: false };
+  document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  sel('start-btn').disabled = true;
+  showPage('page-setup');
+}
+</script>
+</body>
+</html>
